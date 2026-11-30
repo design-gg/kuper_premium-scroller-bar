@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { margin: 0; background: transparent; }
+html, body { height: 100%; overflow: hidden; }
+.banner { position: fixed; bottom: 0; width: min(100%,1080px); height: 120px; max-height: 120px; overflow: hidden; z-index: 20; pointer-events: auto; left: 50%; transform: translateX(-50%); cursor: pointer; }
+.background { position: absolute; bottom: 0; left: 50%; width: 1080px; height: 120px; transform: translateX(-50%); }
+.background img { display: block; position: absolute; object-fit: fill; }
+.bg-center { left: 135px; width: 810px; height: 102px; bottom: 0; }
+.bg-left { left: 0; width: 145px; height: 104px; bottom: 5px; }
+.bg-right { right: 0; width: 145px; height: 104px; bottom: 16px; }
+.content { position: absolute; width: 800px; height: 120px; left: 50%; bottom: 0; transform: translateX(-50%); transform-origin: bottom center; }
+@media (hover: hover) and (pointer: fine) { .banner:hover .background img { filter: url(#kuper-flat-green); } }
+.banner:focus-visible .background img { filter: url(#kuper-flat-green); }
+.banner:focus-visible { outline: 2px solid #193b28; outline-offset: -2px; }
+.brand, .copy, .driver, .bag, .cta { position: absolute; display: block; }
+.brand { width: 168px; left: 20px; top: 57px; z-index: 3; }
+.copy { left: 225px; top: 48px; width: 198px; z-index: 2; opacity: 0; }
+.copy img { width: 100%; display: block; }
+.second { top: 43px; width: 195px; height: 54px; pointer-events: none; }
+.second img { position: absolute; left: 0; height: auto; display: block; }
+.second .second-line1 { top: 0; width: 77.725%; z-index: 1; }
+.second .second-line2 { top: 43%; width: 100%; z-index: 2; transform-origin: 50% 50%; will-change: transform; }
+.driver { width: 196px; height: 248px; top: 0; left: 0; z-index: 4; opacity: 0; transform-origin: top left; background: transparent; }
+.vehicle { position: relative; width: 196px; height: 248px; transform-origin: 0 0; background: transparent; }
+.driver-image { position: absolute; inset: 0; width: 196px; height: 248px; }
+.wheel-perspective { position: absolute; left: 147px; top: 188px; width: 44px; height: 44px; transform: rotate(-13deg) scaleX(.83); z-index: 1; }
+.wheel-perspective::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #222527; }
+.wheel-perspective img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.wheel-top { position: absolute; left: 141px; top: 175px; width: 46px; height: 40px; z-index: 2; }
+.bag { width: 266px; top: -47px; left: 411px; opacity: 0; z-index: 4; }
+.bag canvas { display: block; width: 100%; height: auto; }
+.cta { z-index: 6; left: 650px; top: 58px; width: 118px; padding: 0; border: 0; background: none; transform-origin: center; opacity: 0; cursor: pointer; pointer-events: none; }
+.cta svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cta svg rect, .cta svg path { transition: fill .16s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .banner:hover .cta svg rect { fill: #FBFF56; }
+  .banner:hover .cta svg path { fill: #000; }
+}
+.banner:focus-visible .cta svg rect { fill: #FBFF56; }
+.banner:focus-visible .cta svg path { fill: #000; }
+/* Mobile content remains entirely over the long central strip. */
+.banner.mobile { width: min(100%, 430px); left: 50%; transform: translateX(-50%); }
+.mobile .background { width: 480px; }
+.mobile .bg-center { left: 60px; width: 360px; }
+.mobile .bg-left { width: 68px; }
+.mobile .bg-right { width: 68px; }
+/* Optical centering of the visible artwork after reducing the bag. */
+.mobile .content { width: 340px; left: calc(50% + 15px); }
+.mobile .brand { left: 15px; top: 39px; width: 85px; }
+.mobile .copy { left: 15px; top: 60px; width: 138px; }
+.mobile .second { top: 57px; width: 139px; height: 38px; }
+.mobile .bag { width: 200px; left: 131px; top: -39px; }
+.mobile .cta { left: 71px; top: 99px; width: 72px; }
+@media (max-width: 339px) { .mobile .content { transform: translateX(-50%) scale(.9); transform-origin: bottom center; } }
+
+/* v9: all first-scene artwork starts hidden; courier is always foreground. */
+.brand, .first, .cta { clip-path: inset(0 100% 0 0); }
+.driver { z-index: 10; }
+
+/* Clip all moving content to the working area. */
+.content { overflow: hidden; }
+
+/* Mobile hover changes the background only. */
+.mobile:hover .content { scale: 1; }
+.mobile:hover .cta svg rect { fill: black; }
+.mobile:hover .cta svg path { fill: white; }

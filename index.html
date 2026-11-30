@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Купер | Premium Scroller Bar v15</title>
+<style>
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body { margin: 0; background: #f4f5f3; color: #23352d; font: 16px/1.55 Arial, sans-serif; }
+.demo-header { position: sticky; top: 0; z-index: 5; padding: 15px 24px; background: #fff; border-bottom: 1px solid #dce2de; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.demo-controls { display: flex; gap: 6px; }
+.demo-controls button { padding: 7px 13px; border: 1px solid #b5c1ba; border-radius: 6px; color: #254837; background: #fff; cursor: pointer; }
+.demo-controls button.active { background: #254837; color: #fff; }
+#engine { font-size: 11px; color: #65786b; }
+main { max-width: 860px; margin: auto; padding: 32px 24px 250px; }
+h1 { font-size: clamp(26px,5vw,40px); line-height: 1.15; }
+article { padding: 24px 0 32px; border-top: 1px solid #dce2de; min-height: 65vh; }
+article p { color: #69766d; max-width: 650px; }
+
+#creative { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,1080px); height:120px; border:0; z-index:20; }
+#creative.mobile { width:min(100%,390px); }
+    .preview-panel {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      background: #fff;
+      border: 1px solid #dbe3e8;
+      border-radius: 12px;
+    }
+    .preview-caption { font-size: 14px; line-height: 1.45; font-weight: 700; color: #263b4a; }
+    .preview-caption small { display: block; margin-top: 4px; color: #687985; font-size: 12px; font-weight: 400; }
+    .preview-links { display: flex; align-items: center; gap: 8px; }
+    .device-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid #dce4e9;
+      border-radius: 7px;
+      color: #354d5e;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background .18s, border-color .18s, color .18s;
+    }
+    .device-link svg { width: 26px; height: 26px; flex: none; }
+    .device-link small { display: block; font-size: 11px; margin-top: 4px; font-weight: 400; opacity: .8; }
+    .device-link:hover { border-color: #8098a5; background: #edf2f5; }
+    .device-link[aria-current="true"] { background: #314c5b; border-color: #314c5b; color: #fff; }
+    .auto-link { font-size: 12px; color: #607987; padding: 8px; text-decoration: underline; }
+    .phone-stage { display: none; }
+    html[data-simulator="true"], html[data-simulator="true"] body {
+      height: 100%;
+      overflow: hidden;
+    }
+    html[data-simulator="true"] body {
+      background: radial-gradient(ellipse at 50% 35%, #f8fafb, #d9e1e6);
+    }
+    html[data-simulator="true"] #editorial,
+    html[data-simulator="true"] #creative { display: none; }
+    html[data-simulator="true"] .phone-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100dvh - var(--toolbar-height, 86px));
+      padding: 14px 12px;
+    }
+    .phone-shell {
+      width: 410px;
+      max-width: 100%;
+      height: min(850px, 100%);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #50555a;
+      border-radius: 40px;
+      background: #202428;
+      box-shadow: 0 20px 65px #16273635, 0 0 0 3px #b4bec5;
+    }
+    .phone-top {
+      position: relative;
+      flex: 0 0 28px;
+      background: #f8fafb;
+      border-radius: 31px 31px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-camera {
+      width: 80px;
+      height: 19px;
+      background: #202428;
+      border-radius: 20px;
+    }
+    .phone-screen {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      border: 0;
+      display: block;
+      background: #eef2f5;
+    }
+    .phone-bottom {
+      flex: 0 0 20px;
+      display: grid;
+      place-items: center;
+      background: #f8fafb;
+      border-radius: 0 0 31px 31px;
+    }
+    .phone-home { width: 105px; height: 4px; border-radius: 4px; background: #202428; }
+
+html[data-embedded="true"] .demo-header {display:none;}
+html[data-embedded="true"] main {padding:20px 16px 160px;}
+html[data-embedded="true"] h1 {font-size:32px;}
+.demo-header {display:block;}
+.preview-panel {width:min(900px,100%);flex-wrap:wrap;}
+.preview-links {flex-wrap:wrap;}
+#reset {cursor:pointer;}
+html[data-simulator="true"] .phone-stage {height:calc(100dvh - var(--toolbar-height,86px));}
+</style></head><body>
+<header class="demo-header">    <section class="preview-panel" aria-label="Версии рекламного формата">
+      <div class="preview-caption">Купер / Premium Scroller Bar
+        <small>Выберите устройство для просмотра демо</small>
+      </div>
+      <nav class="preview-links" aria-label="Переключение формата">
+        <a class="device-link" data-mode="desktop" href="?view=desktop">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="27" height="19" rx="2"/><path d="M16 23v5M10 28h12"/></svg>
+          <span>Desktop<small>1080 × 120</small></span>
+        </a>
+        <a class="device-link" data-mode="mobile" href="?view=mobile">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="16" height="27" rx="3"/><path d="M14 6h4M14 26h4"/></svg>
+          <span>Mobile<small>340 × 120</small></span>
+        </a>
+        <button class="device-link" id="reset" type="button">Сначала</button>
+      </nav>
+    </section>
+</header>  <div class="phone-stage" aria-label="Предпросмотр на смартфоне">
+    <div class="phone-shell">
+      <div class="phone-top" aria-hidden="true"><div class="phone-camera"></div></div>
+      <iframe class="phone-screen" id="phoneScreen" title="Мобильная демо-страница"></iframe>
+      <div class="phone-bottom" aria-hidden="true"><div class="phone-home"></div></div>
+    </div>
+  </div>
+
+
+<main id="editorial"><h1>Premium Scroller Bar</h1><p>Прокручивайте страницу вверх или вниз. Баннер подключен напрямую из папки banner.</p><div id="articles"></div></main>
+<iframe id="creative" title="Купер - рекламный баннер" scrolling="no"></iframe>
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+const frame=document.getElementById('creative');
+const params=new URLSearchParams(location.search), embedded=params.get('embedded')==='1';
+let mode=embedded?'mobile':(['desktop','mobile'].includes(params.get('view'))?params.get('view'):(innerWidth<820?'mobile':'desktop')),  loaded=false, previousY=0, lastWheel=-Infinity, armed=false;
+const root=document.documentElement, phone=document.getElementById('phoneScreen');
+root.dataset.embedded=String(embedded);
+function restart(){
+  const simulated=!embedded && mode==='mobile' && innerWidth>=650;
+  root.dataset.simulator=String(simulated);
+  root.style.setProperty('--toolbar-height',document.querySelector('.demo-header').offsetHeight+'px');
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.mode===mode)));
+  if(simulated){loaded=false;frame.removeAttribute('src');phone.src='index.html?embedded=1&restart='+Date.now();return;}
+  phone.removeAttribute('src');
+  loaded=false; armed=false; lastWheel=-Infinity; window.scrollTo(0,0); previousY=scrollY;
+  frame.classList.toggle('mobile',mode==='mobile');
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  frame.src='banner/index.html?mode='+mode+'&restart='+Date.now();
+}
+frame.addEventListener('load',()=>{loaded=true;previousY=scrollY;});
+function send(delta){if(loaded&&delta>0)frame.contentWindow.postMessage({type:'kuper:scroll',delta},'*');}
+addEventListener('wheel',e=>{armed=true;lastWheel=performance.now();send(Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1));},{passive:true});
+addEventListener('touchstart',()=>{armed=true;},{passive:true});
+addEventListener('pointerdown',()=>{armed=true;},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key))armed=true;});
+addEventListener('scroll',()=>{const d=Math.abs(scrollY-previousY);previousY=scrollY;if(armed&&performance.now()-lastWheel>150)send(d);},{passive:true});
+addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data?.type==='kuper:click')alert('Демо: адрес перехода пока не задан.');});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=e=>{e.preventDefault();mode=b.dataset.mode;restart();});
+document.getElementById('reset').onclick=restart;
+document.getElementById('articles').innerHTML=Array.from({length:9},(_,i)=>`<article><h2>${String(i+1).padStart(2,'0')} / Пример контента страницы</h2><p>Премиальный рекламный формат остается у нижнего края экрана во время чтения. Прокручивайте страницу медленно или быстро, чтобы проверить движение курьера, смену слоганов и реакцию продуктов на скролл.</p><p>Остановите прокрутку, чтобы увидеть, как продукты возвращаются в сумку.</p></article>`).join('');
+restart();
+</script></body></html>

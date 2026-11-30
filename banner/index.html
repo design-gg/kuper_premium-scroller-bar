@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Купер - Premium Scroller Bar</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="animation.js" defer></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="kuper-flat-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.3764706  0 0 0 0 0.9647059  0 0 0 0 0.6509804  0 0 0 1 0"/></filter></defs></svg>
+<div class="banner" id="banner" role="link" tabindex="0" aria-label="Купер - заказать">
+  <div class="background" aria-hidden="true"><img class="bg-left" src="assets/bg-left.png" alt=""><img class="bg-center" src="assets/bg-center.png" alt=""><img class="bg-right" src="assets/bg-right.png" alt=""></div>
+  <div class="content" id="content">
+    <img class="brand" src="assets/logo.svg" alt="Купер">
+    <div class="copy first" id="first"><img src="assets/tx1.svg" alt="Все для тебя купит!"></div>
+    <div class="copy second" id="second"><img class="second-line1" id="second-line1" src="assets/tx2-1.svg" alt="Доставит"><img class="second-line2" id="second-line2" src="assets/tx2-2.svg" alt="от 20 минут"></div>
+    <div class="driver" id="driver"><div class="vehicle" id="vehicle"><img class="driver-image" src="assets/driver.png" alt="Курьер на скутере"><div class="wheel-perspective"><img id="disk" src="assets/disk.png" alt=""></div><img class="wheel-top" src="assets/wheel-top.png" alt=""></div></div>
+    <div class="bag" id="bag"><canvas id="groceries" width="840" height="740" aria-label="Сумка с продуктами"></canvas></div>
+    <div class="cta" id="cta" aria-hidden="true"><svg width="132" height="26" viewBox="0 0 132 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="132" height="26" rx="5" fill="black"/>
+<path d="M118.602 12.8825L114.666 16.6423L113.502 15.4086L115.617 13.6815L109.79 13.799V11.9661L115.617 12.0836L113.502 10.3565L114.666 9.1228L118.602 12.8825Z" fill="white"/>
+<path d="M99.5641 17.1123H94.1595V8.88782H96.3684V11.3082H99.5641C102.419 11.3082 103.794 12.2951 103.794 14.1867C103.794 16.1253 102.325 17.1123 99.5641 17.1123ZM96.3684 12.953V15.4674H99.4937C100.833 15.4674 101.468 15.1266 101.468 14.2102C101.468 13.3055 100.821 12.953 99.4937 12.953H96.3684Z" fill="white"/>
+<path d="M88.7973 17.1123H86.5884V10.5797H82.582V8.88782H92.8038V10.5797H88.7973V17.1123Z" fill="white"/>
+<path d="M73.2377 17.1123H70.9466L76.1045 8.88782H78.4543L83.6945 17.1123H81.2859L80.1815 15.3146H74.3421L73.2377 17.1123ZM75.376 13.6227H79.1358L77.2442 10.5562L75.376 13.6227Z" fill="white"/>
+<path d="M65.7136 17.3472C63.9865 17.3472 62.0948 17.0183 61.0727 16.6775V14.9622C62.1888 15.3499 64.0452 15.7024 65.7136 15.7024C67.805 15.7024 68.5569 15.3969 68.5569 14.6214C68.5569 13.9635 68.0047 13.6932 65.7489 13.6932H63.634V12.1658H65.7489C67.5112 12.1658 68.0987 11.9426 68.0987 11.2377C68.0987 10.5797 67.476 10.2977 65.5726 10.2977C64.1157 10.2977 62.3298 10.5914 61.3664 10.9792V9.22854C62.5413 8.91131 64.0922 8.65283 65.5374 8.65283C68.8036 8.65283 70.425 9.51052 70.425 11.0967C70.425 11.9426 69.8493 12.5301 68.9681 12.7885C70.1078 13.0235 70.8833 13.658 70.8833 14.7272C70.8833 16.3838 69.2619 17.3472 65.7136 17.3472Z" fill="white"/>
+<path d="M50.4162 17.1123H48.1252L53.2831 8.88782H55.6329L60.873 17.1123H58.4644L57.36 15.3146H51.5207L50.4162 17.1123ZM52.5546 13.6227H56.3143L54.4227 10.5562L52.5546 13.6227Z" fill="white"/>
+<path d="M39.0566 13.8107V17.1123H36.8478V8.88782H39.0566V12.1188H40.7367L44.6727 8.88782H47.6453L42.8516 12.812L48.4207 17.1123H45.1427L40.866 13.8107H39.0566Z" fill="white"/>
+<path d="M25.5639 17.1123H23.2728L28.4307 8.88782H30.7806L36.0207 17.1123H33.6121L32.5077 15.3146H26.6684L25.5639 17.1123ZM27.7023 13.6227H31.462L29.5704 10.5562L27.7023 13.6227Z" fill="white"/>
+<path d="M18.0399 17.3472C16.3127 17.3472 14.4211 17.0183 13.3989 16.6775V14.9622C14.5151 15.3499 16.3715 15.7024 18.0399 15.7024C20.1312 15.7024 20.8832 15.3969 20.8832 14.6214C20.8832 13.9635 20.331 13.6932 18.0751 13.6932H15.9603V12.1658H18.0751C19.8375 12.1658 20.4249 11.9426 20.4249 11.2377C20.4249 10.5797 19.8022 10.2977 17.8989 10.2977C16.442 10.2977 14.6561 10.5914 13.6927 10.9792V9.22854C14.8676 8.91131 16.4185 8.65283 17.8636 8.65283C21.1299 8.65283 22.7513 9.51052 22.7513 11.0967C22.7513 11.9426 22.1756 12.5301 21.2944 12.7885C22.4341 13.0235 23.2095 13.658 23.2095 14.7272C23.2095 16.3838 21.5881 17.3472 18.0399 17.3472Z" fill="white"/>
+</svg>
+</div>
+  </div>
+</div>
+</body></html>
