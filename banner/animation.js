@@ -15,6 +15,9 @@ const progress = (t, start, end) => clamp((t - start) / (end - start), 0, 1);
 const elastic = t => t === 0 || t === 1 ? t : Math.pow(2, -10*t)*Math.sin((10*t-.75)*2*Math.PI/3)+1;
 let mode = 'auto', mobile = false, timeline = null;
 let target = 0, position = 0, wheelAngle = 0, lastImpulse = -Infinity;
+// Automatic opening: stop only when the entire logo is behind the courier.
+const LOGO_INTRO_DURATION = .85;
+let logoIntroAge = 0, logoIntroDone = false;
 // First scene: reveal, stop, CTA delay, two pulses, then exit.
 const ARRIVE = 2.6;
 const BUTTON_START = ARRIVE + 240/245; // about two 120px wheel gestures
@@ -183,6 +186,14 @@ function silhouetteReveal(el,x,y,scale,complete) {
   }
   el.style.clipPath=`polygon(0px 0px,${pts.join(',')},0px ${h}px)`;
 }
+function logoIntroEnd(){
+  const scale = mobile ? 160/196 : 192/196;
+  const startX = -196*scale-2, stopX = mobile ? 158 : 435;
+  const logoRight = brand.offsetLeft + brand.offsetWidth;
+  const fraction = clamp((logoRight-startX)/(stopX-startX),0,1);
+  // Inverse of power1.out, the existing entry easing.
+  return ARRIVE*(1-Math.sqrt(1-fraction));
+}
 function render(){
   if(timeline) timeline.time(position,false); else fallback(position);
   const scale = mobile ? 160/196 : 192/196;
@@ -195,7 +206,20 @@ function render(){
   driver.style.transform=`translate3d(${x}px,${y}px,0) scale(${scale})`;
   driver.style.opacity=complete||state.entry===0?0:1;
   silhouetteReveal(brand,x,y,scale,state.entry>=1);
-  silhouetteReveal(first,x-(mobile?35:0),y,scale,state.entry>=1);
+  // Hold TX1 during the automatic logo-only introduction. Afterward the
+  // original silhouette reveal resumes, smoothly starting at its left edge.
+  const introEnd = logoIntroEnd();
+  const textProgress = progress(position,introEnd,ARRIVE);
+  const normalMaskX = x-(mobile?35:0);
+  let maxContour = 0;
+  for(let row=0;row<=first.offsetHeight;row++) {
+    maxContour=Math.max(maxContour,contourAt((first.offsetTop+row-y)/scale));
+  }
+  const hiddenMaskX = first.offsetLeft-maxContour*scale-1;
+  const introX = brand.offsetLeft+brand.offsetWidth-(mobile?35:0);
+  const maskDelay = Math.max(0,introX-hiddenMaskX)*(1-textProgress);
+  if(position<=introEnd) first.style.clipPath='inset(0 100% 0 0)';
+  else silhouetteReveal(first,normalMaskX-maskDelay,y,scale,state.entry>=1);
   // CTA appears only after the pause; it remains behind the courier.
   cta.style.clipPath='none';
   const pulse=progress(position,BUTTON_END,DEPART);
@@ -214,7 +238,7 @@ function render(){
 }
 let inputStrength=0, prev=0;
 function input(distance){
-  if(!Number.isFinite(distance)||distance<.5)return;
+  if(!logoIntroDone || !Number.isFinite(distance)||distance<.5)return;
   const d=Math.min(distance,125);
   lastImpulse=performance.now(); inputStrength=clamp(distance/100,.18,1);
   target=Math.min(END,target+d/245);
@@ -222,8 +246,14 @@ function input(distance){
 function frame(now){
   const dt=prev?Math.min((now-prev)/1000,.04):1/60;prev=now;
   const before=position;
-  position+=Math.min((target-position)*(1-Math.exp(-10*dt)),dt*3.6);
-  if(target-position<.001)position=target;
+  if(!logoIntroDone){
+    logoIntroAge=Math.min(LOGO_INTRO_DURATION,logoIntroAge+dt);
+    position=target=logoIntroEnd()*easeOut(logoIntroAge/LOGO_INTRO_DURATION);
+    if(logoIntroAge>=LOGO_INTRO_DURATION)logoIntroDone=true;
+  } else {
+    position+=Math.min((target-position)*(1-Math.exp(-10*dt)),dt*3.6);
+    if(target-position<.001)position=target;
+  }
   // Wheel rotates only during the two travel intervals.
   const travel = Math.max(0,Math.min(position,ARRIVE)-Math.min(before,ARRIVE)) + Math.max(0,Math.min(position,EXIT_END)-Math.max(before,DEPART));
   wheelAngle+=travel*570;
@@ -250,6 +280,7 @@ addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastScroll);lastScroll=s
 addEventListener('resize',()=>{layout();if(basketAge>=0)buildBasketTimeline();render();});
 function reset(){
   position=target=wheelAngle=0;lastImpulse=-Infinity;lastDirect=-Infinity;
+  logoIntroAge=0;logoIntroDone=false;
   basketAge=-1;scrollArmed=false;lastTouch=null;resetBag();
   if(basketTimeline){basketTimeline.kill();basketTimeline=null;}
   if($('demo')) window.scrollTo(0,0);
